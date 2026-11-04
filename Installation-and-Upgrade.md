@@ -1,0 +1,55 @@
+The package installs through DSM's Package Center, from a `.spk` file.
+
+## Get the package
+
+No release has been published yet, so the package has to be built from the source code. On a Linux or macOS
+machine with the .NET 10 SDK, `curl`, `tar`, `jq`, `awk` and `pigz`, from a fresh clone of the repository:
+
+```bash
+git clone https://github.com/brice-fromentin/ASkyl.Dsm.WebHosting.git
+cd ASkyl.Dsm.WebHosting
+./src/scripts/build-spk.sh
+```
+
+The package lands in `dist/`. Build from a fresh clone rather than a working copy: a working copy where the
+application has been run locally ships that run's website list into the package
+(see [Known Limitations](Known-Limitations)).
+
+The package holds the ASP.NET Core runtime for all three supported processors, and installs only the one your NAS
+needs.
+
+## Install
+
+1. In DSM, open **Package Center** and click **Manual Install**.
+2. Click **Browse**, select the `.spk` file, then **Next**.
+3. DSM warns that the package comes from a third-party publisher: confirm to continue.
+4. Accept the license agreement, then click **Next** and **Done**.
+
+![Package Center's Manual Install dialog](images/pkg-manual-install.png)
+
+Package Center starts the package when the installation ends. Its interface then appears in DSM's main menu as
+**ASkyl Web Hosting**, for administrators only. Continue with [First Sign-In](First-Sign-In).
+
+The package uses TCP port **7120** on the NAS. The installation stops if another service already uses it.
+
+## Upgrade
+
+Install the newer `.spk` the same way, through **Manual Install**: Package Center recognises the installed package
+and upgrades it. Your website list is kept, and the sites marked **Enabled** and **Auto Start** start again.
+
+Before you upgrade:
+
+- **Download the logs** if you may need them ([Logs](Logs)): an upgrade deletes them.
+- **Note the runtimes you installed** from the interface ([Runtime Versions](Runtime-Versions)): an upgrade
+  removes them, and the sites that need them stay stopped until you install them again and press **Start**.
+
+Package Center refuses to install an older version over a newer one. To go back, uninstall first.
+
+## Uninstall
+
+**Delete your sites in the interface before you uninstall** ([Hosting a Website](Hosting-a-Website)). Deleting a
+site removes the reverse-proxy rule the package created for it in DSM; uninstalling does not, and the rules then
+stay in DSM, answering `502 Bad Gateway`, until you remove them under
+**Control Panel > Login Portal > Advanced > Reverse Proxy**.
+
+Then uninstall from **Package Center**. Your applications' files, in your shared folders, are never touched.

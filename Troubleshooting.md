@@ -1,0 +1,86 @@
+When something fails, the [log archive](Logs) usually says why. This page covers what the interface shows first.
+
+## Signing in
+
+### This connection is not secure
+
+The page was opened over plain HTTP. Click **Open the secure version**, or open the address with `https://` and
+DSM's HTTPS port yourself. The button uses DSM's HTTPS port as the NAS knows it: if your router publishes DSM on
+another port, type the address instead. See [First Sign-In](First-Sign-In).
+
+### DSM cannot be reached
+
+The package signs you in through DSM. When it cannot reach DSM, the sign-in page shows its checks instead of the
+form, and the first failed one says what to fix:
+
+![The DSM connection diagnostic](images/dsm-diagnostic.png)
+
+| Failed check | Usual cause |
+|---|---|
+| **DSM answers on its HTTPS port** | DSM is not running, or its HTTPS port changed: see **Control Panel > Login Portal > DSM** |
+| **The connection to DSM is trusted** | Something other than DSM holds DSM's HTTPS port. Right after a change of that port, re-check in a moment |
+| **The DSM API answers** | DSM is overloaded or hung, or the port serves something other than DSM itself |
+
+**Re-check** runs the checks again, up to five times a minute. The form comes back as soon as they pass.
+
+### Authentication failed
+
+The login or the password is wrong. If the account uses 2-step verification, fill in the **OTP** field too.
+
+### This application is restricted to DSM administrators
+
+The account is valid but is not a member of DSM's *administrators* group. Sign in with an administrator account.
+
+### Too many login attempts
+
+Five attempts in a minute is the limit. Wait a minute.
+
+### The right password is refused after failed attempts
+
+DSM's **Account Protection** may have locked the account for the package: DSM sees every sign-in through the
+package as coming from one single client, so failed attempts by anyone count against it. The lock expires on its own,
+after 30 minutes with DSM's default settings, and the account keeps working in DSM itself meanwhile.
+See [Known Limitations](Known-Limitations).
+
+### The server did not answer
+
+The interface's own server did not answer in time. Check in Package Center that the package is running, then try again.
+
+## Websites
+
+### The site stays Stopped, and Framework shows `-`
+
+The package cannot read the application's file, and **Start** says *Application binary not found*. Almost always,
+the `http` group lacks access to the shared folder:
+grant it as described in [Hosting a Website, step 3](Hosting-a-Website#3-let-the-package-read-the-folder), then
+press **Start**. Also check that the path still points to the application's main `.dll`.
+
+### The site stays Stopped, and Framework shows a version
+
+The runtime that version needs is probably missing, after a package upgrade for instance. Press **Start**: if the
+message says *Requires .NET x, but this runtime is not installed*, install it from
+[Runtime Versions](Runtime-Versions) and press **Start** again.
+
+Otherwise the application itself fails at startup. Its console output is in the [log archive](Logs), tagged with
+its process id.
+
+### The site is Running, but its address answers `502 Bad Gateway`
+
+DSM's proxy reaches nothing on the site's internal port. Check that the application listens where the package tells
+it to: it must not fix its own address or port ([Hosting a Website](Hosting-a-Website#1-publish-your-application)).
+Each site also needs its own internal port.
+
+### The address does not answer at all, or the browser warns about the certificate
+
+The request does not reach DSM, or DSM has no certificate for that host name. See
+[Reverse Proxy](Reverse-Proxy#what-dsm-needs-from-you).
+
+### Saving a site fails with "Failed to update reverse proxy"
+
+Changing the internal port, host name, protocol or public port of an existing site does not work yet. Nothing was
+changed: delete the site and add it again with the new values.
+
+### Deleted sites came back after an upgrade
+
+The package was uninstalled and reinstalled before this upgrade, and the upgrade restored the website list saved by an
+older one. Delete them again. See [Known Limitations](Known-Limitations).

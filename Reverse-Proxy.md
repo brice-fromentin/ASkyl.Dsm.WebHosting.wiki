@@ -1,0 +1,50 @@
+Your applications listen on internal ports, on the NAS only. Visitors reach them through DSM's own reverse proxy,
+which the package configures for you: one rule per site, created when you add the site and removed when you
+delete it.
+
+## What the package creates
+
+Each rule appears in DSM under **Control Panel > Login Portal > Advanced > Reverse Proxy**, described as
+`ADWH - <site name>`:
+
+| | Taken from the site's settings |
+|---|---|
+| **Source** | **Protocol**, **Hostname** and **Public Port**, and **Enable HSTS** |
+| **Destination** | `http://localhost:<Internal Port>` |
+
+For the site in [Hosting a Website](Hosting-a-Website), a visitor opening `https://blog.example.com` reaches DSM on
+port 443, and DSM forwards the request to the application on port 8001.
+
+**Leave their Source and Destination to the package.** It finds a site's rule by its host name, ports and
+protocol: a rule whose Source or Destination was edited in DSM is one the package can no longer find, to update or
+to delete. Custom headers added in DSM are kept when the package updates the rule.
+
+## What DSM needs from you
+
+The package creates the rule. Publishing a host name on the Internet takes the rest of the usual chain, which is
+DSM's and your network's:
+
+- **DNS**: the host name must resolve to your NAS, or to your router for visitors outside your network.
+- **Router**: the public port, 443 for instance, must be forwarded to the NAS.
+- **Certificate**: for HTTPS, DSM presents the certificate it assigns to that host name, under
+  **Control Panel > Security > Certificate**. Without one that covers the name, browsers warn your visitors.
+  The package does not manage certificates yet.
+
+## Inside your application
+
+DSM's proxy sits in front of your application, which therefore sees every request coming from the NAS itself, over
+HTTP. DSM passes the original request along in the `Host`, `X-Forwarded-For`, `X-Forwarded-Proto` and `X-Real-IP`
+headers. If your application needs the visitor's address or the original scheme, enable ASP.NET Core's forwarded
+headers middleware:
+
+```csharp
+app.UseForwardedHeaders(new ForwardedHeadersOptions
+{
+    ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
+});
+```
+
+The proxy reaches your application from the loopback address, which ASP.NET Core trusts by default.
+
+**WebSockets.** The rule carries no WebSocket headers. An application that uses them, such as SignalR or Blazor
+Server, needs them added in DSM: edit the rule, then **Custom Header > Create > WebSocket**.
