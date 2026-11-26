@@ -27,27 +27,46 @@ then **Start** it again.
 
 ## 3. Let the package read the folder
 
-The package runs your applications under its own DSM account, a member of DSM's `http` group. **That group must be
-able to read the application's folder and every folder above it, shared folder included.** Shared folders
-created in DSM are closed to it by default, and the interface does not open them yet
-(see [Known Limitations](Known-Limitations)). Without it, the site is created but stays **Stopped**, with no version
-in its **Framework** column.
+The package runs your applications under its own DSM account, a member of DSM's `http` group. Shared folders created
+in DSM are closed to that group, so a new site's folder usually is too.
 
-Grant it once per shared folder, in File Station:
+**The interface takes care of it.** When **Create** or **Update** finds that the package cannot read the application,
+it asks before changing any permission:
 
-1. Right-click the shared folder in the left pane and choose **Properties**: DSM opens *Edit Shared Folder*. Open
-   **Permission**, then click **Create**.
-2. **User or group**: `http` (*System default group for Web services*). **Type**: Allow. **Apply to**: All.
-3. Tick **Read**, then **Done**.
+![The question asked before any permission changes](images/grant-question.png)
+
+**Yes** gives the `http` group the least the site needs, then saves the site:
+
+- **Read** on the application's folder and everything in it;
+- **passage only** (*Traverse folders/Execute files*, on that folder alone) on each folder above it, up to and
+  including the shared folder. The group can go through them but never list or read them: nothing else in the shared
+  folder becomes readable.
+
+Each folder keeps the permissions it already had, and a folder that already holds its own entry for `http` is left as
+it is. **No** changes nothing, and the dialog says what to grant by hand.
+
+### When the interface does not ask
+
+It refuses instead, with the steps to follow by hand, when no narrow grant fits:
+
+- the `.dll` sits at the root of a shared folder: its folder is the share itself, and Read there would open all of it.
+  Move the application into a folder of its own;
+- the folder is in a home folder (`home`) or on a USB share, which DSM stores elsewhere than their path shows;
+- the folder uses Linux permissions instead of DSM's, as files copied over SSH do: copy the application with File
+  Station instead, into a folder created with File Station.
+
+### Granting it by hand
+
+In File Station, right-click a folder and choose **Properties** (for a shared folder, DSM opens *Edit Shared
+Folder*), open **Permission** and click **Create**. Set **User or group** to `http` (*System default group for Web
+services*) and **Type** to Allow, then:
+
+1. On the application's folder: **Apply to** All, tick **Read**, then **Done** and **Save**.
 
    ![The http group granted Read in File Station's permission editor](images/fs-permission-editor.png)
 
-4. Check that `http` is listed with **Read**, then **Save**.
-
-   ![The shared folder's permissions, with the http group added](images/fs-permission-list.png)
-
-**Keep your sites in a shared folder of their own.** The `http` group then reads that folder and nothing else.
-DSM's own web services, such as Web Station, run as that group too.
+2. On each folder above it, up to and including the shared folder: **Apply to** This folder, tick only
+   **Traverse folders/Execute files**, then **Done** and **Save**.
 
 ## 4. Add the site
 
@@ -98,7 +117,8 @@ The refresh button under the list reloads it.
 
 - **State** is *Running* while the application's process exists. It does not check that the application answers:
   open its address to be sure.
-- **Framework** shows `-` when the package could not read the application's file: check step 3.
+- **Framework** shows `-` when the package could not read the application's file: **Edit** the site and save it to
+  be offered the access it needs (step 3).
 
 **Changing the internal port, host name, protocol or public port of an existing site fails** for now, with a message
 that the reverse proxy update failed; nothing is changed. Delete the site and add it again with the new values.

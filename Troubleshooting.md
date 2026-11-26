@@ -50,10 +50,13 @@ The interface's own server did not answer in time. Check in Package Center that 
 
 ### The site stays Stopped, and Framework shows `-`
 
-The package cannot read the application's file, and **Start** says *Application binary not found*. Almost always,
-the `http` group lacks access to the shared folder:
-grant it as described in [Hosting a Website, step 3](Hosting-a-Website#3-let-the-package-read-the-folder), then
-press **Start**. Also check that the path still points to the application's main `.dll`.
+Press **Start** and read the message:
+
+- *The package cannot read …*: DSM's `http` group has no access to the application's folder, as with sites created
+  before version 0.8.2. **Edit** the site and save it: the dialog offers to grant the access, see
+  [Hosting a Website, step 3](Hosting-a-Website#3-let-the-package-read-the-folder).
+- *Application binary not found*: the path no longer points to the application's main `.dll`. **Edit** the site and
+  select it again.
 
 ### The site stays Stopped, and Framework shows a version
 

@@ -2,9 +2,10 @@ The package is beta software. These are the known gaps that affect its use, with
 
 ## Websites
 
-- **Folder permissions are not set for you.** The interface tries to give the `http` group access to a new site's
-  folder, and DSM ignores the request. Grant it yourself:
-  [Hosting a Website, step 3](Hosting-a-Website#3-let-the-package-read-the-folder).
+- **The interface grants folder access only to a site in a folder of its own, inside a regular shared folder.** A
+  `.dll` at the root of a shared folder, in a home folder, on a USB share or in a folder under Linux permissions gets
+  the steps to follow by hand instead:
+  [Hosting a Website, step 3](Hosting-a-Website#when-the-interface-does-not-ask).
 - **A site that fails to start on its own says so only in the logs.** At creation, at the NAS's boot or after an
   upgrade, it simply shows as *Stopped*; pressing **Start** shows the reason.
   [Troubleshooting](Troubleshooting#websites) lists the usual causes.
