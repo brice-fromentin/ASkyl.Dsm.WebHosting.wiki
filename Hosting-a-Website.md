@@ -89,7 +89,8 @@ Click **Add** in the toolbar.
 | **Enable HSTS** | Tells browsers to reach this host name over HTTPS only. On by default |
 
 The **Hostname**, **Protocol** and **Public Port** fields become a rule in DSM's reverse proxy: see
-[Reverse Proxy](Reverse-Proxy) for what DSM needs to serve it.
+[Reverse Proxy](Reverse-Proxy) for what DSM needs to serve it. Each site needs its own combination of the three: a
+second site with the same host name, protocol and public port is refused.
 
 The folder button opens the file browser: expand a shared folder, open the application's folder, select the `.dll`
 and click **Select File**.
@@ -109,7 +110,7 @@ Select a site in the list, then:
 
 | Button | What it does |
 |---|---|
-| **Edit** (or a double-click on the row) | Opens the same dialog. Changing the application path or the environment restarts the site |
+| **Edit** (or a double-click on the row) | Opens the same dialog. Changing the application path, the internal port or the environment restarts the site |
 | **Delete** | Stops the site and removes its rule from DSM, after a confirmation. The application's files stay |
 | ▷ **Start** / ☐ **Stop** | Starts or stops the selected site |
 
@@ -119,8 +120,5 @@ The refresh button under the list reloads it.
   open its address to be sure.
 - **Framework** shows `-` when the package could not read the application's file: **Edit** the site and save it to
   be offered the access it needs (step 3).
-
-**Changing the internal port, host name, protocol or public port of an existing site fails** for now, with a message
-that the reverse proxy update failed; nothing is changed. Delete the site and add it again with the new values.
 
 ![The confirmation shown before a site is deleted](images/delete-confirmation.png)

@@ -15,9 +15,11 @@ Each rule appears in DSM under **Control Panel > Login Portal > Advanced > Rever
 For the site in [Hosting a Website](Hosting-a-Website), a visitor opening `https://blog.example.com` reaches DSM on
 port 443, and DSM forwards the request to the application on port 8001.
 
-**Leave their Source and Destination to the package.** It finds a site's rule by its host name, ports and
-protocol: a rule whose Source or Destination was edited in DSM is one the package can no longer find, to update or
-to delete. Custom headers added in DSM are kept when the package updates the rule.
+**Leave their Source, Destination and description to the package.** It finds a site's rule by its host name, ports
+and protocol, among the rules described `ADWH - …`: a rule whose Source or Destination was edited in DSM is one the
+package can no longer find, to update or to delete, until the site is edited to the same values, and a rule described
+otherwise is never its own. A rule you create in DSM yourself is therefore never changed or deleted by the package.
+Custom headers and the access control profile set in DSM are kept when the package updates the rule.
 
 ## What DSM needs from you
 

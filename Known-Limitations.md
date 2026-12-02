@@ -10,12 +10,12 @@ The package is beta software. These are the known gaps that affect its use, with
   upgrade, it simply shows as *Stopped*; pressing **Start** shows the reason.
   [Troubleshooting](Troubleshooting#websites) lists the usual causes.
 - **Running means the process exists.** The package does not check that a site answers.
-- **The internal port, host name, protocol and public port of a site cannot be changed.** Delete the site and add it
-  again.
 - **A site whose missing runtime you install from its creation dialog is not started afterwards.** Press **Start**.
 - **Replacing an application's files does not restart it.** Stop the site, copy the files, start it.
 - **Stopping or upgrading the package ends every site at once**, without the time set in **Shutdown Timeout**,
   which applies only to a site stopped from the interface.
+- **A stop that takes longer than about 25 s shows an error in the browser**, while the package goes on stopping the
+  site within its **Shutdown Timeout**. Refresh the list after that time to see it stopped.
 
 ## Upgrade and uninstall
 
