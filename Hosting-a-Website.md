@@ -99,8 +99,12 @@ and click **Select File**.
 
 **Create** saves the site, creates its reverse-proxy rule in DSM, and starts it when **Enabled** and **Auto Start** are
 both ticked. The **Framework** column shows the .NET version the application targets. If that version is not
-installed, the interface offers to install it: accept, install it, then press **Start**
-([Known Limitations](Known-Limitations)).
+installed, the interface offers to install it: accept and install it, and when you close that dialog the site starts
+as saving would have started it.
+
+The package reads that version from the `runtimeconfig.json` file the publish output holds beside the `.dll`. When
+the file is missing, or names no framework as with a self-contained application, saving warns that nothing checks the
+runtime before a start: make sure the site starts.
 
 ## Manage your sites
 
@@ -119,6 +123,7 @@ The refresh button under the list reloads it.
 - **State** is *Running* while the application's process exists. It does not check that the application answers:
   open its address to be sure.
 - **Framework** shows `-` when the package could not read the application's file: **Edit** the site and save it to
-  be offered the access it needs (step 3).
+  be offered the access it needs (step 3). It also shows `-` when the version cannot be read from the application's
+  `runtimeconfig.json` (step 4).
 
 ![The confirmation shown before a site is deleted](images/delete-confirmation.png)

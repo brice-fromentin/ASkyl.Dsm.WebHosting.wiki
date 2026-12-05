@@ -58,9 +58,16 @@ Press **Start** and read the message:
 - *Application binary not found*: the path no longer points to the application's main `.dll`. **Edit** the site and
   select it again.
 
+### Saving says the .NET version could not be read
+
+The site is saved, but its folder holds no `runtimeconfig.json` beside the `.dll`, or that file names no framework,
+as with a self-contained application. Copy the whole publish output of a framework-dependent build
+([Hosting a Website, step 1](Hosting-a-Website#1-publish-your-application)), then **Edit** the site and save it.
+
 ### The site stays Stopped, and Framework shows a version
 
-The runtime that version needs is probably missing, after a package upgrade for instance. Press **Start**: if the
+The runtime that version needs is probably missing: removed in [Runtime Versions](Runtime-Versions), or lost in an
+upgrade to a version older than 0.8.4. Press **Start**: if the
 message says *Requires .NET x, but this runtime is not installed*, install it from
 [Runtime Versions](Runtime-Versions) and press **Start** again.
 

@@ -22,13 +22,14 @@ without, the dialog reports that the .NET release service could not be reached.
 
 A channel needs only one installed release: take its newest, and install a newer one when it comes out.
 
-Two safeguards and one warning:
+Two safeguards:
 
 - The last installed release of the package's own channel, 10.0, cannot be removed: the interface runs on it.
   The attempt ends with *The operation failed*, and the log says why.
 - A site whose version you remove cannot start again until a release of that channel is installed.
-- **A package upgrade removes the runtimes installed here** ([Known Limitations](Known-Limitations)). After an
-  upgrade, install them again, then **Start** the sites that need them.
 
-When you add a site whose version is missing, the interface offers to open this dialog on the right channel. Once the
-runtime is installed, press **Start** on the site: it is not started for you.
+A package upgrade keeps the runtimes installed here, from version 0.8.4 on.
+
+When you add or edit a site whose version is missing, the interface offers to open this dialog on the right channel.
+When you close it, the site starts as saving would have started it: if it is **Enabled** and marked **Auto Start**,
+or was running before your edit. If the runtime is still missing, a message says so.

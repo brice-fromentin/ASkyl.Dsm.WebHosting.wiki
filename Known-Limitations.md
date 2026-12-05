@@ -10,7 +10,6 @@ The package is beta software. These are the known gaps that affect its use, with
   upgrade, it simply shows as *Stopped*; pressing **Start** shows the reason.
   [Troubleshooting](Troubleshooting#websites) lists the usual causes.
 - **Running means the process exists.** The package does not check that a site answers.
-- **A site whose missing runtime you install from its creation dialog is not started afterwards.** Press **Start**.
 - **Replacing an application's files does not restart it.** Stop the site, copy the files, start it.
 - **Stopping or upgrading the package ends every site at once**, without the time set in **Shutdown Timeout**,
   which applies only to a site stopped from the interface.
@@ -19,8 +18,8 @@ The package is beta software. These are the known gaps that affect its use, with
 
 ## Upgrade and uninstall
 
-- **An upgrade removes the runtimes installed from the interface, and the logs.** Note the runtimes and download the
-  logs before upgrading; reinstall the runtimes after, then start the sites that need them.
+- **An upgrade deletes the logs.** Download them before upgrading ([Logs](Logs)). Before version 0.8.4 it also
+  removed the runtimes installed from the interface: upgrading to 0.8.4 or later keeps them.
 - **Uninstalling leaves the sites' reverse-proxy rules in DSM.** Delete the sites before uninstalling, or remove the
   rules, described `ADWH - <site name>`, under **Control Panel > Login Portal > Advanced > Reverse Proxy**.
 - **After an uninstall and a reinstall, the next upgrade brings back the sites deleted with the uninstall.** Delete

@@ -35,13 +35,15 @@ The package uses TCP port **7120** on the NAS. The installation stops if another
 ## Upgrade
 
 Install the newer `.spk` the same way, through **Manual Install**: Package Center recognises the installed package
-and upgrades it. Your website list is kept, and the sites marked **Enabled** and **Auto Start** start again.
+and upgrades it. Your website list is kept, so are the runtimes you installed from the interface (since version
+0.8.4), and the sites marked **Enabled** and **Auto Start** start again. If those runtimes cannot be copied aside
+during the upgrade, Package Center refuses it with a message and the installed version keeps running: the reason is
+in the package's `install.log`. The copy needs free space on the volume: about 100 to 120 MB for the runtime the
+package brings, plus the ones you installed.
 
 Before you upgrade:
 
 - **Download the logs** if you may need them ([Logs](Logs)): an upgrade deletes them.
-- **Note the runtimes you installed** from the interface ([Runtime Versions](Runtime-Versions)): an upgrade
-  removes them, and the sites that need them stay stopped until you install them again and press **Start**.
 
 Package Center refuses to install an older version over a newer one. To go back, uninstall first.
 
