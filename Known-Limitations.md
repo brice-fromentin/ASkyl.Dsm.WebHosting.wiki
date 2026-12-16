@@ -15,6 +15,13 @@ The package is beta software. These are the known gaps that affect its use, with
 - **A stop that takes longer than about 25 s shows an error in the browser**, while the package goes on stopping the
   site within its **Shutdown timeout**. Refresh the list after that time to see it stopped.
 
+## Runtimes
+
+- **Uninstalling a preview runtime leaves its .NET runtime on disk.** A preview (a version with `-preview` or `-rc`)
+  numbers its .NET runtime apart from its ASP.NET Core, and the uninstall removes only the ASP.NET Core part. Those
+  files stay until the package is uninstalled; stable versions are not affected
+  ([Runtime Versions](Runtime-Versions)).
+
 ## Installation, upgrade and uninstall
 
 - **A program that takes port 64000 while the package is stopped keeps its interface from starting**, while Package
