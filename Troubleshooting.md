@@ -91,8 +91,3 @@ Nothing was changed. Either another rule of DSM's reverse proxy already uses tha
 protocol, or the site's own rule was edited or removed in DSM: edit the site to the values the rule holds under
 **Control Panel > Login Portal > Advanced > Reverse Proxy**, or delete the site and add it again. Before version 0.8.3,
 changing the internal port, host name, protocol or public port of a site always failed this way.
-
-### Deleted sites came back after an upgrade
-
-The package was uninstalled and reinstalled before this upgrade, and the upgrade restored the website list saved by an
-older one. Delete them again. See [Known Limitations](Known-Limitations).

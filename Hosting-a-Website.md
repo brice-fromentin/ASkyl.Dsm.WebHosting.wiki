@@ -80,7 +80,7 @@ Click **Add** in the toolbar.
 | **Application Path** | The application's main `.dll`. The folder button opens a browser of your shared folders |
 | **Environment** | Given to the application as `ASPNETCORE_ENVIRONMENT`. `Production` by default |
 | **Internal Port** | The port the application listens on, on the NAS only. 1024 to 65535, one per site, unused by anything else |
-| **Shutdown Timeout (seconds)** | How long a site stopped from the interface may take to finish its requests. 10 to 120 |
+| **Shutdown Timeout (seconds)** | How long a site may take to finish its requests when it stops, from the interface or with the package. 10 to 120 |
 | **Enabled** | Cleared, the site is stopped when you save, and never started automatically |
 | **Auto Start** | Starts the site when it is created, and whenever the package starts: NAS boot, package upgrade |
 | **Hostname** | The public host name of the site, such as `blog.example.com` |

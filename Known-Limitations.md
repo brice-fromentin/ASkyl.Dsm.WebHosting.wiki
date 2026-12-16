@@ -11,21 +11,17 @@ The package is beta software. These are the known gaps that affect its use, with
   [Troubleshooting](Troubleshooting#websites) lists the usual causes.
 - **Running means the process exists.** The package does not check that a site answers.
 - **Replacing an application's files does not restart it.** Stop the site, copy the files, start it.
-- **Stopping or upgrading the package ends every site at once**, without the time set in **Shutdown Timeout**,
-  which applies only to a site stopped from the interface.
 - **A stop that takes longer than about 25 s shows an error in the browser**, while the package goes on stopping the
   site within its **Shutdown Timeout**. Refresh the list after that time to see it stopped.
 
-## Upgrade and uninstall
+## Installation, upgrade and uninstall
 
+- **A port 7120 already in use goes unnoticed.** The package installs and Package Center shows it running, but its
+  interface does not start. Free the port, then stop and start the package in Package Center.
 - **An upgrade deletes the logs.** Download them before upgrading ([Logs](Logs)). Before version 0.8.4 it also
   removed the runtimes installed from the interface: upgrading to 0.8.4 or later keeps them.
 - **Uninstalling leaves the sites' reverse-proxy rules in DSM.** Delete the sites before uninstalling, or remove the
   rules, described `ADWH - <site name>`, under **Control Panel > Login Portal > Advanced > Reverse Proxy**.
-- **After an uninstall and a reinstall, the next upgrade brings back the sites deleted with the uninstall.** Delete
-  them again.
-- **A package built from a working copy ships the website list of that copy's local runs.** Build from a fresh clone
-  ([Installation and Upgrade](Installation-and-Upgrade#get-the-package)).
 
 ## Security
 
@@ -34,8 +30,6 @@ The package is beta software. These are the known gaps that affect its use, with
   someone guessing passwords through the package, whose own limit of five attempts per minute and per address is the
   only brake. And DSM's Account Protection can lock an administrator out of the package, for 30 minutes by default,
   after failed attempts made by someone else.
-- **The interface also listens on port 7120 over plain HTTP.** DSM's web server reaches it there to serve `/adwh/`
-  over HTTPS. Unless DSM's firewall blocks it, the port may be reachable from your network directly: block it.
 
 ## Interface
 

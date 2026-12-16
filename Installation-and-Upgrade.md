@@ -3,7 +3,7 @@ The package installs through DSM's Package Center, from a `.spk` file.
 ## Get the package
 
 No release has been published yet, so the package has to be built from the source code. On a Linux or macOS
-machine with the .NET 10 SDK, `curl`, `tar`, `jq`, `awk` and `pigz`, from a fresh clone of the repository:
+machine with the .NET 10 SDK, `curl`, `tar`, `jq`, `awk` and `pigz`, from a clone of the repository:
 
 ```bash
 git clone https://github.com/brice-fromentin/ASkyl.Dsm.WebHosting.git
@@ -11,9 +11,7 @@ cd ASkyl.Dsm.WebHosting
 ./src/scripts/build-spk.sh
 ```
 
-The package lands in `dist/`. Build from a fresh clone rather than a working copy: a working copy where the
-application has been run locally ships that run's website list into the package
-(see [Known Limitations](Known-Limitations)).
+The package lands in `dist/`.
 
 The package holds the ASP.NET Core runtime for all three supported processors, and installs only the one your NAS
 needs.
@@ -30,7 +28,9 @@ needs.
 Package Center starts the package when the installation ends. Its interface then appears in DSM's main menu as
 **ASkyl Web Hosting**, for administrators only. Continue with [First Sign-In](First-Sign-In).
 
-The package uses TCP port **7120** on the NAS. The installation stops if another service already uses it.
+The package uses TCP port **7120**, on the NAS itself only: nothing on your network reaches it. Nothing checks
+that port at installation: if another service already uses it, the package installs and Package Center shows it
+running, but its interface does not start.
 
 ## Upgrade
 
