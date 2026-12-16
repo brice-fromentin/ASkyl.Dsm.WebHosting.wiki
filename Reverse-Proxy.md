@@ -13,7 +13,7 @@ Each rule appears in DSM under **Control Panel > Login Portal > Advanced > Rever
 | **Destination** | `http://localhost:<Internal Port>` |
 
 For the site in [Hosting a Website](Hosting-a-Website), a visitor opening `https://blog.example.com` reaches DSM on
-port 443, and DSM forwards the request to the application on port 8001.
+port 443, and DSM forwards the request to the application on port 64001.
 
 **Leave their Source, Destination and description to the package.** It finds a site's rule by its host name, ports
 and protocol, among the rules described `ADWH - …`: a rule whose Source or Destination was edited in DSM is one the

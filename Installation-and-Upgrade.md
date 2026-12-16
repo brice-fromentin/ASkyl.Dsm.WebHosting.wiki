@@ -28,9 +28,9 @@ needs.
 Package Center starts the package when the installation ends. Its interface then appears in DSM's main menu as
 **ASkyl Web Hosting**, for administrators only. Continue with [First Sign-In](First-Sign-In).
 
-The package uses TCP port **7120**, on the NAS itself only: nothing on your network reaches it. Nothing checks
-that port at installation: if another service already uses it, the package installs and Package Center shows it
-running, but its interface does not start.
+The package reserves TCP ports **64000 to 64099** on the NAS: its interface uses 64000, on the NAS itself only, and
+each site gets one of the others. The installation, and an upgrade, stop with a message if another service already
+uses port 64000. DSM then refuses any reverse-proxy rule of its own listening on that range.
 
 ## Upgrade
 

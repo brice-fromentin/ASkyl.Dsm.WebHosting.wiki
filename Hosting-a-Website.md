@@ -79,14 +79,16 @@ Click **Add** in the toolbar.
 | **Name** | Shown in the list, and in the description of the site's rule in DSM. 1 to 100 characters, unique |
 | **Application Path** | The application's main `.dll`. The folder button opens a browser of your shared folders |
 | **Environment** | Given to the application as `ASPNETCORE_ENVIRONMENT`. `Production` by default |
-| **Internal Port** | The port the application listens on, on the NAS only. 1024 to 65535, one per site, unused by anything else |
 | **Shutdown Timeout (seconds)** | How long a site may take to finish its requests when it stops, from the interface or with the package. 10 to 120 |
 | **Enabled** | Cleared, the site is stopped when you save, and never started automatically |
 | **Auto Start** | Starts the site when it is created, and whenever the package starts: NAS boot, package upgrade |
 | **Hostname** | The public host name of the site, such as `blog.example.com` |
 | **Protocol** | HTTPS (default) or HTTP, for visitors |
-| **Public Port** | The port visitors use: 443 by default; 80, 443, or 1024 to 65535 |
+| **Public Port** | The port visitors use: 443 by default; 80, 443, or 1024 to 65535 except the package's 64000 to 64099 |
 | **Enable HSTS** | Tells browsers to reach this host name over HTTPS only. On by default |
+
+The site gets its internal port by itself, the first free one from 64001 to 64099, on the NAS only: the list shows
+it once the site is saved.
 
 The **Hostname**, **Protocol** and **Public Port** fields become a rule in DSM's reverse proxy: see
 [Reverse Proxy](Reverse-Proxy) for what DSM needs to serve it. Each site needs its own combination of the three: a
@@ -114,7 +116,7 @@ Select a site in the list, then:
 
 | Button | What it does |
 |---|---|
-| **Edit** (or a double-click on the row) | Opens the same dialog. Changing the application path, the internal port or the environment restarts the site |
+| **Edit** (or a double-click on the row) | Opens the same dialog. Changing the application path or the environment restarts the site; the internal port stays |
 | **Delete** | Stops the site and removes its rule from DSM, after a confirmation. The application's files stay |
 | ▷ **Start** / ☐ **Stop** | Starts or stops the selected site |
 

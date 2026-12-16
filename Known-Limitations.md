@@ -11,17 +11,19 @@ The package is beta software. These are the known gaps that affect its use, with
   [Troubleshooting](Troubleshooting#websites) lists the usual causes.
 - **Running means the process exists.** The package does not check that a site answers.
 - **Replacing an application's files does not restart it.** Stop the site, copy the files, start it.
+- **At most 99 sites**: each gets one of ports 64001 to 64099, which the package reserves.
 - **A stop that takes longer than about 25 s shows an error in the browser**, while the package goes on stopping the
   site within its **Shutdown Timeout**. Refresh the list after that time to see it stopped.
 
 ## Installation, upgrade and uninstall
 
-- **A port 7120 already in use goes unnoticed.** The package installs and Package Center shows it running, but its
-  interface does not start. Free the port, then stop and start the package in Package Center.
+- **A program that takes port 64000 while the package is stopped keeps its interface from starting**, while Package
+  Center shows the package running. Free the port, then stop and start the package in Package Center.
 - **An upgrade deletes the logs.** Download them before upgrading ([Logs](Logs)). Before version 0.8.4 it also
   removed the runtimes installed from the interface: upgrading to 0.8.4 or later keeps them.
 - **Uninstalling leaves the sites' reverse-proxy rules in DSM.** Delete the sites before uninstalling, or remove the
-  rules, described `ADWH - <site name>`, under **Control Panel > Login Portal > Advanced > Reverse Proxy**.
+  rules, described `ADWH - <site name>`, under **Control Panel > Login Portal > Advanced > Reverse Proxy**. A site
+  added again at the same host name, protocol and public port takes its rule back.
 
 ## Security
 

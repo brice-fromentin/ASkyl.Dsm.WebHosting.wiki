@@ -78,7 +78,6 @@ its process id.
 
 DSM's proxy reaches nothing on the site's internal port. Check that the application listens where the package tells
 it to: it must not fix its own address or port ([Hosting a Website](Hosting-a-Website#1-publish-your-application)).
-Each site also needs its own internal port.
 
 ### The address does not answer at all, or the browser warns about the certificate
 
