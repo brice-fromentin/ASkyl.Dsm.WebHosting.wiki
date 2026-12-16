@@ -37,10 +37,10 @@ Five attempts in a minute is the limit. Wait a minute.
 
 ### The right password is refused after failed attempts
 
-DSM's **Account Protection** may have locked the account for the package: DSM sees every sign-in through the
-package as coming from one single client, so failed attempts by anyone count against it. The lock expires on its own,
-after 30 minutes with DSM's default settings, and the account keeps working in DSM itself meanwhile.
-See [Known Limitations](Known-Limitations).
+DSM's **Account Protection** may have locked the account for browsers it does not know: after five failed attempts,
+it refuses the account to any browser that never signed in through the package, whoever made the attempts. A browser
+that signed in before keeps signing in. The lock expires on its own, after 30 minutes with DSM's default settings,
+and the account keeps working in DSM itself meanwhile. See [Known Limitations](Known-Limitations).
 
 ### The server did not answer
 
