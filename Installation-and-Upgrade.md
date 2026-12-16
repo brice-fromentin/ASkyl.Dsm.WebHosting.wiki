@@ -36,7 +36,7 @@ uses port 64000. DSM then refuses any reverse-proxy rule of its own listening on
 
 Install the newer `.spk` the same way, through **Manual Install**: Package Center recognises the installed package
 and upgrades it. Your website list is kept, so are the runtimes you installed from the interface (since version
-0.8.4), and the sites marked **Enabled** and **Auto Start** start again. If those runtimes cannot be copied aside
+0.8.4), and the sites marked **Enabled** and **Auto start** start again. If those runtimes cannot be copied aside
 during the upgrade, Package Center refuses it with a message and the installed version keeps running: the reason is
 in the package's `install.log`. The copy needs free space on the volume: about 100 to 120 MB for the runtime the
 package brings, plus the ones you installed.

@@ -72,34 +72,35 @@ services*) and **Type** to Allow, then:
 
 Click **Add** in the toolbar.
 
-![The Add Website dialog](images/site-dialog-blog.png)
+![The Add website dialog](images/site-dialog-blog.png)
 
 | Field | What it does |
 |---|---|
 | **Name** | Shown in the list, and in the description of the site's rule in DSM. 1 to 100 characters, unique |
-| **Application Path** | The application's main `.dll`. The folder button opens a browser of your shared folders |
+| **Application path** | The application's main `.dll`, chosen with **Browse…** in a browser of your shared folders |
 | **Environment** | Given to the application as `ASPNETCORE_ENVIRONMENT`. `Production` by default |
-| **Shutdown Timeout (seconds)** | How long a site may take to finish its requests when it stops, from the interface or with the package. 10 to 120 |
+| **Shutdown timeout (seconds)** | How long a site may take to finish its requests when it stops, from the interface or with the package. 10 to 120 |
 | **Enabled** | Cleared, the site is stopped when you save, and never started automatically |
-| **Auto Start** | Starts the site when it is created, and whenever the package starts: NAS boot, package upgrade |
+| **Auto start** | Starts the site when it is created, and whenever the package starts: NAS boot, package upgrade. Greyed out while **Enabled** is cleared |
 | **Hostname** | The public host name of the site, such as `blog.example.com` |
-| **Protocol** | HTTPS (default) or HTTP, for visitors |
-| **Public Port** | The port visitors use: 443 by default; 80, 443, or 1024 to 65535 except the package's 64000 to 64099 |
-| **Enable HSTS** | Tells browsers to reach this host name over HTTPS only. On by default |
+| **Protocol** | HTTPS (default) or HTTP, for visitors. Switching moves the public port between 443 and 80, unless you changed it |
+| **Public port** | The port visitors use: 443 by default; 80, 443, or 1024 to 65535 except the package's 64000 to 64099 |
+| **Enable HSTS** | Tells browsers to reach this host name over HTTPS only. On by default, greyed out over HTTP |
 
 The site gets its internal port by itself, the first free one from 64001 to 64099, on the NAS only: the list shows
-it once the site is saved.
+it once the site is saved, and so does the dialog when you edit the site. Under the reverse-proxy fields, the dialog
+shows the address visitors will open.
 
-The **Hostname**, **Protocol** and **Public Port** fields become a rule in DSM's reverse proxy: see
+The **Hostname**, **Protocol** and **Public port** fields become a rule in DSM's reverse proxy: see
 [Reverse Proxy](Reverse-Proxy) for what DSM needs to serve it. Each site needs its own combination of the three: a
 second site with the same host name, protocol and public port is refused.
 
-The folder button opens the file browser: expand a shared folder, open the application's folder, select the `.dll`
+**Browse…** opens the file browser: expand a shared folder, open the application's folder, select the `.dll`
 and click **Select File**.
 
 ![Selecting the application's main dll](images/file-selection.png)
 
-**Create** saves the site, creates its reverse-proxy rule in DSM, and starts it when **Enabled** and **Auto Start** are
+**Create** saves the site, creates its reverse-proxy rule in DSM, and starts it when **Enabled** and **Auto start** are
 both ticked. The **Framework** column shows the .NET version the application targets. If that version is not
 installed, the interface offers to install it: accept and install it, and when you close that dialog the site starts
 as saving would have started it.

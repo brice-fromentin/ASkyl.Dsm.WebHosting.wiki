@@ -31,5 +31,5 @@ Two safeguards:
 A package upgrade keeps the runtimes installed here, from version 0.8.4 on.
 
 When you add or edit a site whose version is missing, the interface offers to open this dialog on the right channel.
-When you close it, the site starts as saving would have started it: if it is **Enabled** and marked **Auto Start**,
+When you close it, the site starts as saving would have started it: if it is **Enabled** and marked **Auto start**,
 or was running before your edit. If the runtime is still missing, a message says so.

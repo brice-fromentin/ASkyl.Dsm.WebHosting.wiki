@@ -13,7 +13,7 @@ The package is beta software. These are the known gaps that affect its use, with
 - **Replacing an application's files does not restart it.** Stop the site, copy the files, start it.
 - **At most 99 sites**: each gets one of ports 64001 to 64099, which the package reserves.
 - **A stop that takes longer than about 25 s shows an error in the browser**, while the package goes on stopping the
-  site within its **Shutdown Timeout**. Refresh the list after that time to see it stopped.
+  site within its **Shutdown timeout**. Refresh the list after that time to see it stopped.
 
 ## Installation, upgrade and uninstall
 

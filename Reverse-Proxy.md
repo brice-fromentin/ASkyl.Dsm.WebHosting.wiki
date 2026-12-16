@@ -9,7 +9,7 @@ Each rule appears in DSM under **Control Panel > Login Portal > Advanced > Rever
 
 | | Taken from the site's settings |
 |---|---|
-| **Source** | **Protocol**, **Hostname** and **Public Port**, and **Enable HSTS** |
+| **Source** | **Protocol**, **Hostname** and **Public port**, and **Enable HSTS** |
 | **Destination** | `http://localhost:<Internal Port>` |
 
 For the site in [Hosting a Website](Hosting-a-Website), a visitor opening `https://blog.example.com` reaches DSM on
