@@ -48,5 +48,6 @@ app.UseForwardedHeaders(new ForwardedHeadersOptions
 
 The proxy reaches your application from the loopback address, which ASP.NET Core trusts by default.
 
-**WebSockets.** The rule carries no WebSocket headers. An application that uses them, such as SignalR or Blazor
-Server, needs them added in DSM: edit the rule, then **Custom Header > Create > WebSocket**.
+**WebSockets.** Since version 0.8.6 the rule carries DSM's WebSocket headers, as **Custom Header > Create >
+WebSocket** adds them, so an application that uses WebSockets, such as SignalR or Blazor Server, gets them through. A
+rule created by an earlier version gets them the next time its site is saved in the package.
