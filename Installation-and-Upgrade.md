@@ -45,6 +45,9 @@ Before you upgrade:
 
 - **Download the logs** if you may need them ([Logs](Logs)): an upgrade deletes them.
 
+A page of the interface left open during the upgrade shows that it is reconnecting, then reloads itself onto the
+sign-in page: sign in again. A restart of the package does the same.
+
 After an upgrade from a version older than 0.8.6, open each site and save it once: its reverse-proxy rule then gets the
 WebSocket headers ([Reverse Proxy](Reverse-Proxy)).
 

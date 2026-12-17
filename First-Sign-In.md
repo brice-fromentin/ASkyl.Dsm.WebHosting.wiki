@@ -29,10 +29,17 @@ If the page shows **DSM cannot be reached** instead of the form, the package can
 
 ## Language
 
-The interface speaks English and French. It follows your DSM account's display language; when that is set to
-follow the system or the browser, it follows DSM's system language, then your browser's.
+The interface speaks English and French. Once you are signed in, it follows your DSM account's display language.
+Before you sign in, after you sign out, and when your account's language is set to follow the system or the browser,
+it follows DSM's system language, then your browser's.
+
+The language is set when the page loads: signing in and signing out reload the page in the right one. A change of
+your display language in DSM applies at your next sign-in. Each browser keeps its own: two administrators signed in
+at once each see theirs.
 
 ## Sign out
 
-**Logout**, at the right of the toolbar, also ends the session the package opened in DSM on your behalf.
-A session otherwise ends with your DSM session: the interface checks it with DSM at least once a minute.
+**Logout**, at the right of the toolbar, also ends the session the package opened in DSM on your behalf, in every
+tab of the browser. A session otherwise ends after 30 minutes without activity, or with your DSM session: the
+interface checks it with DSM at least once a minute while you use it. Restarting or upgrading the package signs
+everyone out.

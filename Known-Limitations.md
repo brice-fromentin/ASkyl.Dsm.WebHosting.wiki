@@ -42,8 +42,11 @@ The package is beta software. These are the known gaps that affect its use, with
 
 ## Interface
 
-- **Error messages can be technical**, and in English whatever the interface's language, when the server stops
-  answering mid-operation.
+- **The interface needs WebSockets.** It talks to the package over a WebSocket, through DSM's own web server, and has
+  no fallback: a proxy, firewall or network that blocks WebSockets between your browser and the NAS keeps it from
+  working. Since version 0.8.7.
+- **Error messages can be technical**, and in English whatever the interface's language, when an operation fails in a
+  way the interface does not expect.
 
 ## Platforms
 

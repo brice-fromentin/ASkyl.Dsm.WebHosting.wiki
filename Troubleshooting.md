@@ -11,6 +11,14 @@ Package Center reports a failed start, with one of two messages:
 - **The package's interface stopped while starting**: the reason is in the package's `application.log`, at
   `/var/packages/AskylWebHosting/var/logs/application.log`, which SSH reaches while the interface is down.
 
+### The page says it is reconnecting
+
+The page lost its connection to the package: the package is restarting or being upgraded, or the network dropped.
+It reconnects on its own, or reloads itself onto the sign-in page once the package is back; sign in again. If it
+keeps failing, check in Package Center that the package is running, then reload the page. A network or proxy that
+blocks WebSockets between your browser and the NAS keeps the interface from connecting at all: see
+[Known Limitations](Known-Limitations).
+
 ## Signing in
 
 ### This connection is not secure
