@@ -11,7 +11,8 @@ others on demand. These runtimes belong to the package: they are not installed s
 ## Install or remove a version
 
 **ASP.NET Online** lists every ASP.NET Core release Microsoft publishes. The NAS needs Internet access for it:
-without, the dialog reports that the .NET release service could not be reached.
+without, or when Microsoft's service does not answer within 20 seconds, the dialog reports that the .NET release
+service could not be reached. Closing the dialog stops the wait.
 
 ![The ASP.NET Online dialog, with a release selected](images/aspnet-online.png)
 

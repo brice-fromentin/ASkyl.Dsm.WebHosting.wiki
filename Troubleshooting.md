@@ -1,5 +1,16 @@
 When something fails, the [log archive](Logs) usually says why. This page covers what the interface shows first.
 
+## The package
+
+### Package Center cannot start the package
+
+Package Center reports a failed start, with one of two messages:
+
+- **Port 64000 is already used by another service**: another program took the port the package reserves for its
+  interface. Free it, then start the package again.
+- **The package's interface stopped while starting**: the reason is in the package's `application.log`, at
+  `/var/packages/AskylWebHosting/var/logs/application.log`, which SSH reaches while the interface is down.
+
 ## Signing in
 
 ### This connection is not secure

@@ -29,8 +29,8 @@ Package Center starts the package when the installation ends. Its interface then
 **ASkyl Web Hosting**, for administrators only. Continue with [First Sign-In](First-Sign-In).
 
 The package reserves TCP ports **64000 to 64099** on the NAS: its interface uses 64000, on the NAS itself only, and
-each site gets one of the others. The installation, and an upgrade, stop with a message if another service already
-uses port 64000. DSM then refuses any reverse-proxy rule of its own listening on that range.
+each site gets one of the others. The installation, an upgrade and a start stop with a message if another service
+already uses port 64000. DSM then refuses any reverse-proxy rule of its own listening on that range.
 
 ## Upgrade
 
@@ -44,6 +44,9 @@ package brings, plus the ones you installed.
 Before you upgrade:
 
 - **Download the logs** if you may need them ([Logs](Logs)): an upgrade deletes them.
+
+After an upgrade from a version older than 0.8.6, open each site and save it once: its reverse-proxy rule then gets the
+WebSocket headers ([Reverse Proxy](Reverse-Proxy)).
 
 Package Center refuses to install an older version over a newer one. To go back, uninstall first.
 
