@@ -50,4 +50,5 @@ The proxy reaches your application from the loopback address, which ASP.NET Core
 
 **WebSockets.** Since version 0.8.6 the rule carries DSM's WebSocket headers, as **Custom Header > Create >
 WebSocket** adds them, so an application that uses WebSockets, such as SignalR or Blazor Server, gets them through. A
-rule created by an earlier version gets them the next time its site is saved in the package.
+rule created by an earlier version gets them the next time its site is saved in the package: open each such site and
+save it once. A pair removed in DSM comes back at the next save.
