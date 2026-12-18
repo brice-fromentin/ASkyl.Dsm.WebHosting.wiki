@@ -24,8 +24,9 @@ The package is beta software. These are the known gaps that affect its use, with
 
 - **A program that takes port 64000 while the package is stopped keeps the package from starting.** Package Center
   reports the failed start, and its message names the port. Free the port, then start the package again.
-- **An upgrade deletes the logs.** Download them before upgrading ([Logs](Logs)). Before version 0.8.4 it also
-  removed the runtimes installed from the interface: upgrading to 0.8.4 or later keeps them.
+- **An upgrade from version 0.8.6 or older starts from scratch**: the website list, the runtimes installed from
+  the interface and the logs are not carried over. Note your sites' settings before upgrading
+  ([Installation and Upgrade](Installation-and-Upgrade#upgrade)).
 - **Uninstalling leaves the sites' reverse-proxy rules in DSM.** Delete the sites before uninstalling, or remove the
   rules, described `ADWH - <site name>`, under **Control Panel > Login Portal > Advanced > Reverse Proxy**. A site
   added again at the same host name, protocol and public port takes its rule back.

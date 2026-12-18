@@ -8,10 +8,12 @@
 
 The interface has no log viewer: open the files of the archive in any text editor.
 
-## Before you upgrade
+## Upgrades and uninstall
 
-**An upgrade deletes the logs.** Download the archive first if the running version's history may matter, to report
-a problem for instance.
+The logs survive an upgrade: an archive downloaded after one also holds the previous version's last days, and each
+start of the interface records the version it runs. An upgrade from version 0.8.6 or older is the exception: it does
+not carry them over. Uninstalling deletes them: download the archive first if the history may matter, to report a
+problem for instance.
 
 ## Before you share it
 

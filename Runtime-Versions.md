@@ -29,7 +29,8 @@ Two safeguards:
   The attempt ends with *The operation failed*, and the log says why.
 - A site whose version you remove cannot start again until a release of that channel is installed.
 
-A package upgrade keeps the runtimes installed here, from version 0.8.4 on.
+A package upgrade keeps the runtimes installed here, except an upgrade from version 0.8.6 or older; uninstalling the
+package removes them.
 
 When you add or edit a site whose version is missing, the interface offers to open this dialog on the right channel.
 When you close it, the site starts as saving would have started it: if it is **Enabled** and marked **Auto start**,

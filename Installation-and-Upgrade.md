@@ -35,21 +35,20 @@ already uses port 64000. DSM then refuses any reverse-proxy rule of its own list
 ## Upgrade
 
 Install the newer `.spk` the same way, through **Manual Install**: Package Center recognises the installed package
-and upgrades it. Your website list is kept, so are the runtimes you installed from the interface (since version
-0.8.4), and the sites marked **Enabled** and **Auto start** start again. If those runtimes cannot be copied aside
-during the upgrade, Package Center refuses it with a message and the installed version keeps running: the reason is
-in the package's `install.log`. The copy needs free space on the volume: about 100 to 120 MB for the runtime the
-package brings, plus the ones you installed.
+and upgrades it. Your website list, the runtimes you installed from the interface and the logs are kept, and the
+sites marked **Enabled** and **Auto start** start again.
 
-Before you upgrade:
+**An upgrade from version 0.8.6 or older starts from scratch.** Since 0.8.7 the package keeps its state in DSM's
+own folder for package data, and nothing is carried over from the older place: the website list, the runtimes
+installed from the interface and the logs of the older version are gone after the upgrade. Before you upgrade from
+0.8.6 or older:
 
-- **Download the logs** if you may need them ([Logs](Logs)): an upgrade deletes them.
+- **Note each site's settings** (open it with **Edit**), to add it again afterwards. Its reverse-proxy rule stays in
+  DSM, and a site added again at the same host name, protocol and public port takes it back.
+- **Download the logs** if you may need them ([Logs](Logs)).
 
 A page of the interface left open during the upgrade shows that it is reconnecting, then reloads itself onto the
 sign-in page: sign in again. A restart of the package does the same.
-
-After an upgrade from a version older than 0.8.6, open each site and save it once: its reverse-proxy rule then gets the
-WebSocket headers ([Reverse Proxy](Reverse-Proxy)).
 
 Package Center refuses to install an older version over a newer one. To go back, uninstall first.
 
@@ -60,4 +59,6 @@ site removes the reverse-proxy rule the package created for it in DSM; uninstall
 stay in DSM, answering `502 Bad Gateway`, until you remove them under
 **Control Panel > Login Portal > Advanced > Reverse Proxy**.
 
-Then uninstall from **Package Center**. Your applications' files, in your shared folders, are never touched.
+Then uninstall from **Package Center**. It removes the website list, the runtimes installed from the interface and
+the logs: download the logs first if you may need them ([Logs](Logs)). Your applications' files, in your shared
+folders, are never touched.

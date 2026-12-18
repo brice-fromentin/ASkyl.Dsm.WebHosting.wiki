@@ -85,9 +85,8 @@ as with a self-contained application. Copy the whole publish output of a framewo
 
 ### The site stays Stopped, and Framework shows a version
 
-The runtime that version needs is probably missing: removed in [Runtime Versions](Runtime-Versions), or lost in an
-upgrade to a version older than 0.8.4. Press **Start**: if the
-message says *Requires .NET x, but this runtime is not installed*, install it from
+The runtime that version needs is probably missing, removed in [Runtime Versions](Runtime-Versions). Press
+**Start**: if the message says *Requires .NET x, but this runtime is not installed*, install it from
 [Runtime Versions](Runtime-Versions) and press **Start** again.
 
 Otherwise the application itself fails at startup. Its console output is in the [log archive](Logs), tagged with
