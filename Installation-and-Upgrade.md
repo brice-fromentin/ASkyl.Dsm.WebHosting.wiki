@@ -44,7 +44,8 @@ installed from the interface and the logs of the older version are gone after th
 0.8.6 or older:
 
 - **Note each site's settings** (open it with **Edit**), to add it again afterwards. Its reverse-proxy rule stays in
-  DSM, and a site added again at the same host name, protocol and public port takes it back.
+  DSM, its host name answering `502 Bad Gateway` meanwhile, and a site added again at the same host name, protocol and
+  public port takes it back.
 - **Download the logs** if you may need them ([Logs](Logs)).
 
 A page of the interface left open during the upgrade shows that it is reconnecting, then reloads itself onto the
