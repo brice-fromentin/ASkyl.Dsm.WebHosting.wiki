@@ -25,7 +25,8 @@ A channel needs only one installed release: take its newest, and install a newer
 
 Two safeguards:
 
-- The last installed release of the package's own channel, 10.0, cannot be removed: the interface runs on it.
+- The last installed stable release of the package's own channel, 10.0, cannot be removed, even beside a preview of
+  10.0: the interface runs on it, and a preview cannot run it.
   The attempt ends with *The operation failed*, and the log says why.
 - A site whose version you remove cannot start again until a release of that channel is installed.
 
