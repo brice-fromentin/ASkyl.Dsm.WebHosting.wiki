@@ -11,7 +11,8 @@ The package is beta software. These are the known gaps that affect its use, with
   [Troubleshooting](Troubleshooting#websites) lists the usual causes.
 - **Running means the process exists.** The package does not check that a site answers.
 - **A site that stops on its own is restarted at most 3 times in 10 minutes**, then left *Stopped*; the list shows it
-  only once you refresh it, and the [log archive](Logs) says why. An application that ends on purpose is restarted too
+  only once you refresh it, and the [log archive](Logs) says why; starting it yourself counts from zero again. An
+  application that ends on purpose is restarted too
   ([Hosting a Website](Hosting-a-Website#manage-your-sites)).
 - **Replacing an application's files does not restart it.** Stop the site, copy the files, start it.
 - **At most 99 sites**: each gets one of ports 64001 to 64099, which the package reserves.

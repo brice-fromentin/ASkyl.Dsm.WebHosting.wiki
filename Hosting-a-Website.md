@@ -127,7 +127,8 @@ The refresh button under the list reloads it: the list does not follow a site's 
 
 A site whose application stops on its own, without **Stop**, is started again after 5 seconds, if it is enabled. After
 3 such restarts within 10 minutes it stays *Stopped*, and the [log archive](Logs) says why: each stop is logged with
-the application's exit code. A stop on purpose by the application itself counts the same way.
+the application's exit code. A stop on purpose by the application itself counts the same way. Starting the site
+yourself, with **Start**, an edit that restarts it or by enabling it, counts from zero again.
 
 - **State** is *Running* while the application's process exists. It does not check that the application answers:
   open its address to be sure.
