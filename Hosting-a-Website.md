@@ -80,7 +80,7 @@ only applications you would trust with a DSM administrator account ([Known Limit
 | **Name** | Shown in the list, and in the description of the site's rule in DSM. 1 to 100 characters, unique: a name another site has is refused under the field, before anything changes in DSM |
 | **Application path** | The application's main `.dll`, chosen with **Browse…** in a browser of your shared folders |
 | **Environment** | Given to the application as `ASPNETCORE_ENVIRONMENT`. `Production` by default |
-| **Environment variables** | Optional, given to the application: one per line, as `NAME=value`. A blank line is skipped, a line without `=` gives the variable an empty value, and a name written twice keeps its last line. A name is up to 256 characters, a value up to 4096 |
+| **Environment variables** | Optional, given to the application: one per line, as `NAME=value`. A blank line is skipped, a line without `=` gives the variable an empty value, and a name written twice keeps its last line. A name is up to 256 characters, a value up to 4096. `ASPNETCORE_URLS`, `URLS`, `DOTNET_URLS`, `ASPNETCORE_ENVIRONMENT`, `DOTNET_ENVIRONMENT` and any `Kestrel__Endpoints__…` setting are refused: the package sets the listening address and the environment itself |
 | **Shutdown timeout (seconds)** | How long a site may take to finish its requests when it stops, from the interface or with the package. 10 to 120 |
 | **Enabled** | Cleared, the site is stopped when you save, and never started, automatically or with **Start** |
 | **Auto start** | Starts the site when it is created, and whenever the package starts: NAS boot, package upgrade. Greyed out while **Enabled** is cleared |

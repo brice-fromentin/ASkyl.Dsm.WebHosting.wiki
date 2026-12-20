@@ -22,16 +22,14 @@ The package is beta software. These are the known gaps that affect its use, with
   numbers its .NET runtime apart from its ASP.NET Core, and the uninstall removes only the ASP.NET Core part. Those
   files stay until the package is uninstalled; stable versions are not affected
   ([Runtime Versions](Runtime-Versions)).
-- **A newer runtime allowed through a site's environment variables is not seen.** The package honours the
-  `rollForward` setting of an application's `runtimeconfig.json`, but not `DOTNET_ROLL_FORWARD` set among the site's
-  environment variables: such a site may be reported as missing its runtime while it would start.
 
 ## Installation, upgrade and uninstall
 
 - **A program that takes port 64000 while the package is stopped keeps the package from starting**, unless it runs
   under the package's own account, as a hosted application does: the start then stops it, and the package's
   `service.log` names it. Otherwise Package Center reports the failed start, and its message names the port. Free the
-  port, then start the package again. An upgrade refuses in both cases.
+  port, then start the package again. An upgrade or a new installation stops it the same way when it runs under the
+  package's account, and refuses otherwise.
 - **An upgrade from version 0.8.6 or older starts from scratch**: the website list, the runtimes installed from
   the interface and the logs are not carried over. Note your sites' settings before upgrading
   ([Installation and Upgrade](Installation-and-Upgrade#upgrade)).
@@ -45,13 +43,16 @@ The package is beta software. These are the known gaps that affect its use, with
   every file of a package to the package's account and offers nothing to separate a site from it. A compromised site
   could replace the interface's files, or stop the interface while the package runs and show its own sign-in page in
   its place, and it can read the other sites' memory and settings, environment variables included. Since version
-  0.8.8 the interface no longer passes your DSM session on to whatever answers in its place, and a start of the
-  package stops a site's program found on the interface's port; since 0.8.6 no site can read the running interface's
+  0.8.8 the interface no longer passes your DSM session on to whatever answers in its place, and a start, an
+  upgrade or an installation of the package stops a site's program found on the interface's port; since 0.8.6 no site can read the running interface's
   memory. **Host only applications you would trust with a DSM administrator account.**
 - **DSM's Auto Block never blocks someone guessing passwords through the package**: DSM sees every sign-in come from
-  the NAS itself, so the package's own limit, five attempts a minute and twenty an hour per address, is the only brake
-  on an address. After five failed attempts, DSM's Account Protection refuses the account to browsers that never
+  the NAS itself, so the package's own limit, five attempts a minute and twenty failed attempts an hour per address,
+  is the only brake on an address. After five failed attempts, DSM's Account Protection refuses the account to browsers that never
   signed in through the package, for 30 minutes by default; a browser that signed in before keeps signing in.
+- **Twenty failed sign-ins in an hour block an address for up to an hour**, whoever made them. Administrators who
+  reach the NAS through one shared address, behind a proxy or a router's NAT for instance, are all blocked by twenty
+  wrong passwords from any of them, or from anyone else behind it. A successful sign-in counts for nothing.
 
 ## Interface
 

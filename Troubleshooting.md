@@ -54,8 +54,13 @@ The account is valid but is not a member of DSM's *administrators* group. Sign i
 
 ### Too many login attempts
 
-Five attempts in a minute, and twenty in an hour, from one address are the limit. Wait a minute; after twenty
-attempts, up to an hour.
+Five attempts in a minute from one address is the limit. Wait a minute.
+
+### Too many failed login attempts
+
+Twenty failed sign-ins in an hour from one address block signing in from it for up to an hour. Failed attempts by
+anyone sharing your address count too; a successful sign-in counts for nothing. Wait, or sign in from another address.
+See [Known Limitations](Known-Limitations#security).
 
 ### The right password is refused after failed attempts
 

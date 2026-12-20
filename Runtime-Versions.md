@@ -1,6 +1,6 @@
 Each hosted application needs the ASP.NET Core runtime of the .NET version it targets: an application built for
 .NET 9 needs a 9.0 runtime, whatever newer version is installed, unless its `runtimeconfig.json` allows a newer one
-(`rollForward`), which the package takes into account. The package brings ASP.NET Core 10 and installs
+(`rollForward`), or the site's `DOTNET_ROLL_FORWARD` variable does, which the package takes into account. The package brings ASP.NET Core 10 and installs
 others on demand. These runtimes belong to the package: they are not installed system-wide on the NAS.
 
 ## See what is installed
