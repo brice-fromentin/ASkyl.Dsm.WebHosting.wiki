@@ -70,17 +70,19 @@ services*) and **Type** to Allow, then:
 
 ## 4. Add the site
 
-Click **Add** in the toolbar.
+Click **Add** in the toolbar. The dialog opens on a reminder: a hosted site runs with the interface's rights, so host
+only applications you would trust with a DSM administrator account ([Known Limitations](Known-Limitations#security)).
 
 ![The Add website dialog](images/site-dialog-blog.png)
 
 | Field | What it does |
 |---|---|
-| **Name** | Shown in the list, and in the description of the site's rule in DSM. 1 to 100 characters, unique |
+| **Name** | Shown in the list, and in the description of the site's rule in DSM. 1 to 100 characters, unique: a name another site has is refused under the field, before anything changes in DSM |
 | **Application path** | The application's main `.dll`, chosen with **Browse…** in a browser of your shared folders |
 | **Environment** | Given to the application as `ASPNETCORE_ENVIRONMENT`. `Production` by default |
+| **Environment variables** | Optional, given to the application: one per line, as `NAME=value`. A blank line is skipped, a line without `=` gives the variable an empty value, and a name written twice keeps its last line. A name is up to 256 characters, a value up to 4096 |
 | **Shutdown timeout (seconds)** | How long a site may take to finish its requests when it stops, from the interface or with the package. 10 to 120 |
-| **Enabled** | Cleared, the site is stopped when you save, and never started automatically |
+| **Enabled** | Cleared, the site is stopped when you save, and never started, automatically or with **Start** |
 | **Auto start** | Starts the site when it is created, and whenever the package starts: NAS boot, package upgrade. Greyed out while **Enabled** is cleared |
 | **Hostname** | The public host name of the site, such as `blog.example.com` |
 | **Protocol** | HTTPS (default) or HTTP, for visitors. Switching moves the public port between 443 and 80, unless you changed it |
@@ -117,11 +119,15 @@ Select a site in the list, then:
 
 | Button | What it does |
 |---|---|
-| **Edit** (or a double-click on the row) | Opens the same dialog. Changing the application path or the environment restarts the site; the internal port stays |
+| **Edit** (or a double-click on the row) | Opens the same dialog. Changing the application path, the environment or the environment variables restarts the site; the internal port stays |
 | **Delete** | Stops the site and removes its rule from DSM, after a confirmation. The application's files stay |
-| ▷ **Start** / ☐ **Stop** | Starts or stops the selected site |
+| ▷ **Start** / ☐ **Stop** | Starts or stops the selected site. **Start** refuses a site whose **Enabled** box is cleared, and says so |
 
-The refresh button under the list reloads it.
+The refresh button under the list reloads it: the list does not follow a site's state by itself.
+
+A site whose application stops on its own, without **Stop**, is started again after 5 seconds, if it is enabled. After
+3 such restarts within 10 minutes it stays *Stopped*, and the [log archive](Logs) says why: each stop is logged with
+the application's exit code. A stop on purpose by the application itself counts the same way.
 
 - **State** is *Running* while the application's process exists. It does not check that the application answers:
   open its address to be sure.

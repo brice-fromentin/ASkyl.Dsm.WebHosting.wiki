@@ -1,5 +1,6 @@
 Each hosted application needs the ASP.NET Core runtime of the .NET version it targets: an application built for
-.NET 9 needs a 9.0 runtime, whatever newer version is installed. The package brings ASP.NET Core 10 and installs
+.NET 9 needs a 9.0 runtime, whatever newer version is installed, unless its `runtimeconfig.json` allows a newer one
+(`rollForward`), which the package takes into account. The package brings ASP.NET Core 10 and installs
 others on demand. These runtimes belong to the package: they are not installed system-wide on the NAS.
 
 ## See what is installed
@@ -26,9 +27,11 @@ A channel needs only one installed release: take its newest, and install a newer
 Two safeguards:
 
 - The last installed stable release of the package's own channel, 10.0, cannot be removed, even beside a preview of
-  10.0: the interface runs on it, and a preview cannot run it.
-  The attempt ends with *The operation failed*, and the log says why.
-- A site whose version you remove cannot start again until a release of that channel is installed.
+  10.0: the interface needs it to start again, and a preview cannot run it. Nor can the release the interface runs on
+  right now, even beside a newer one. Either attempt says the release is kept on purpose: once a newer release of the
+  channel is installed and the package restarted, it can go.
+- Removing the last stable release of a channel first names the sites that need it: they cannot start again until a
+  release of that channel is installed.
 
 A package upgrade keeps the runtimes installed here, except an upgrade from version 0.8.6 or older; uninstalling the
 package removes them.

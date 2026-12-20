@@ -10,6 +10,9 @@ The package is beta software. These are the known gaps that affect its use, with
   upgrade, it simply shows as *Stopped*; pressing **Start** shows the reason.
   [Troubleshooting](Troubleshooting#websites) lists the usual causes.
 - **Running means the process exists.** The package does not check that a site answers.
+- **A site that stops on its own is restarted at most 3 times in 10 minutes**, then left *Stopped*; the list shows it
+  only once you refresh it, and the [log archive](Logs) says why. An application that ends on purpose is restarted too
+  ([Hosting a Website](Hosting-a-Website#manage-your-sites)).
 - **Replacing an application's files does not restart it.** Stop the site, copy the files, start it.
 - **At most 99 sites**: each gets one of ports 64001 to 64099, which the package reserves.
 
@@ -19,11 +22,16 @@ The package is beta software. These are the known gaps that affect its use, with
   numbers its .NET runtime apart from its ASP.NET Core, and the uninstall removes only the ASP.NET Core part. Those
   files stay until the package is uninstalled; stable versions are not affected
   ([Runtime Versions](Runtime-Versions)).
+- **A newer runtime allowed through a site's environment variables is not seen.** The package honours the
+  `rollForward` setting of an application's `runtimeconfig.json`, but not `DOTNET_ROLL_FORWARD` set among the site's
+  environment variables: such a site may be reported as missing its runtime while it would start.
 
 ## Installation, upgrade and uninstall
 
-- **A program that takes port 64000 while the package is stopped keeps the package from starting.** Package Center
-  reports the failed start, and its message names the port. Free the port, then start the package again.
+- **A program that takes port 64000 while the package is stopped keeps the package from starting**, unless it runs
+  under the package's own account, as a hosted application does: the start then stops it, and the package's
+  `service.log` names it. Otherwise Package Center reports the failed start, and its message names the port. Free the
+  port, then start the package again. An upgrade refuses in both cases.
 - **An upgrade from version 0.8.6 or older starts from scratch**: the website list, the runtimes installed from
   the interface and the logs are not carried over. Note your sites' settings before upgrading
   ([Installation and Upgrade](Installation-and-Upgrade#upgrade)).
@@ -33,13 +41,17 @@ The package is beta software. These are the known gaps that affect its use, with
 
 ## Security
 
-- **Hosted sites run under the same account as the interface**, and could replace its files: DSM gives every file of
-  a package to the package's account and offers nothing to separate a site from it. They can no longer read the
-  running interface's memory. Host only applications you trust.
+- **A hosted site runs with the interface's rights.** Sites run under the same account as the interface: DSM gives
+  every file of a package to the package's account and offers nothing to separate a site from it. A compromised site
+  could replace the interface's files, or stop the interface while the package runs and show its own sign-in page in
+  its place, and it can read the other sites' memory and settings, environment variables included. Since version
+  0.8.8 the interface no longer passes your DSM session on to whatever answers in its place, and a start of the
+  package stops a site's program found on the interface's port; since 0.8.6 no site can read the running interface's
+  memory. **Host only applications you would trust with a DSM administrator account.**
 - **DSM's Auto Block never blocks someone guessing passwords through the package**: DSM sees every sign-in come from
-  the NAS itself, so the package's own limit of five attempts per minute and per address is the only brake. After five
-  failed attempts, DSM's Account Protection refuses the account to browsers that never signed in through the package,
-  for 30 minutes by default; a browser that signed in before keeps signing in.
+  the NAS itself, so the package's own limit, five attempts a minute and twenty an hour per address, is the only brake
+  on an address. After five failed attempts, DSM's Account Protection refuses the account to browsers that never
+  signed in through the package, for 30 minutes by default; a browser that signed in before keeps signing in.
 
 ## Interface
 

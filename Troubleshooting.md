@@ -7,7 +7,9 @@ When something fails, the [log archive](Logs) usually says why. This page covers
 Package Center reports a failed start, with one of two messages:
 
 - **Port 64000 is already used by another service**: another program took the port the package reserves for its
-  interface. Free it, then start the package again.
+  interface. Free it, then start the package again. A program running under the package's own account, as a hosted
+  application does, is stopped by the start instead, and named in the package's `service.log`, beside
+  `application.log`.
 - **The package's interface stopped while starting**: the reason is in the package's `application.log`, at
   `/var/packages/AskylWebHosting/var/logs/application.log`, which SSH reaches while the interface is down.
 
@@ -52,7 +54,8 @@ The account is valid but is not a member of DSM's *administrators* group. Sign i
 
 ### Too many login attempts
 
-Five attempts in a minute is the limit. Wait a minute.
+Five attempts in a minute, and twenty in an hour, from one address are the limit. Wait a minute; after twenty
+attempts, up to an hour.
 
 ### The right password is refused after failed attempts
 
@@ -89,8 +92,22 @@ The runtime that version needs is probably missing, removed in [Runtime Versions
 **Start**: if the message says *Requires .NET x, but this runtime is not installed*, install it from
 [Runtime Versions](Runtime-Versions) and press **Start** again.
 
-Otherwise the application itself fails at startup. Its console output is in the [log archive](Logs), tagged with
-its process id.
+Otherwise the application itself fails at startup. Its console output is in the sites' log of the
+[log archive](Logs), tagged with its process id.
+
+### Start says the site is disabled
+
+Its **Enabled** box is cleared, and a disabled site never starts. **Edit** the site, tick **Enabled**, then save.
+
+### The site stopped by itself
+
+The application ended without **Stop**. The package started it again after 5 seconds, up to 3 times within 10
+minutes, then left it *Stopped*; refresh the list to see its state. The application log of the
+[log archive](Logs) gives each exit code, and the sites' log what the application wrote before it ended.
+
+### Saving says another site already has this name
+
+Each site needs its own name. Type another one: the message goes once the name changes.
 
 ### The site is Running, but its address answers `502 Bad Gateway`
 

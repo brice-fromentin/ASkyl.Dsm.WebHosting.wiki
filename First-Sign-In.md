@@ -22,7 +22,8 @@ unencrypted. If you open the menu entry from a DSM desktop reached over HTTP, th
   *This application is restricted to DSM administrators.*
 - **OTP**: the code from your authenticator app, if the account uses 2-step verification. Leave it empty otherwise.
 
-After five attempts in a minute, the form refuses further attempts for a minute: *Too many login attempts*.
+After five attempts in a minute from one address, or twenty in an hour, the form refuses further attempts until
+that minute or hour is over: *Too many login attempts*.
 
 If the page shows **DSM cannot be reached** instead of the form, the package cannot talk to DSM: see
 [Troubleshooting](Troubleshooting#dsm-cannot-be-reached).

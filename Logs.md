@@ -1,9 +1,13 @@
-**Download Logs**, in the toolbar, downloads one `.zip` archive with everything the package writes.
+**Download Logs**, in the toolbar, downloads one `.zip` archive with everything the package writes. Your browser saves
+it like any download, named with the date and time, and the page stays as it is. If your session has ended, the
+button takes you to the sign-in page instead.
 
 ## What the archive holds
 
-- The **application log**: one file per day, the last 7 days, each capped at 10 MB. It records what the package
-  does, and what your hosted applications write to their console, each line tagged with the process id.
+- The **application log** (`adwh-<date>.txt`): what the package does, one file per day, at most 7 files of 10 MB.
+- The **sites' log** (`sites-<date>.txt`): what your hosted applications write to their console, each line tagged with
+  the process id, one file per day, at most 5 files of 10 MB. A talkative application fills only this one, so it never
+  pushes the package's own history out. Before version 0.8.8 both went to the application log.
 - The **package's own logs**: installation, upgrades, service starts and stops, and the interface's console output.
 
 The interface has no log viewer: open the files of the archive in any text editor.
