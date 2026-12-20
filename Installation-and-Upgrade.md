@@ -38,7 +38,7 @@ Install the newer `.spk` the same way, through **Manual Install**: Package Cente
 and upgrades it. Your website list, the runtimes you installed from the interface and the logs are kept, and the
 sites marked **Enabled** and **Auto start** start again.
 
-**An upgrade from version 0.8.6 or older starts from scratch.** Since 0.8.7 the package keeps its state in DSM's
+**An upgrade from version 0.8.6 or older starts from scratch.** Since 0.9.0 the package keeps its state in DSM's
 own folder for package data, and nothing is carried over from the older place: the website list, the runtimes
 installed from the interface and the logs of the older version are gone after the upgrade. Before you upgrade from
 0.8.6 or older:

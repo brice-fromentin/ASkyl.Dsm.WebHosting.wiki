@@ -43,7 +43,7 @@ The package is beta software. These are the known gaps that affect its use, with
   every file of a package to the package's account and offers nothing to separate a site from it. A compromised site
   could replace the interface's files, or stop the interface while the package runs and show its own sign-in page in
   its place, and it can read the other sites' memory and settings, environment variables included. Since version
-  0.8.8 the interface no longer passes your DSM session on to whatever answers in its place, and a start, an
+  0.9.0 the interface no longer passes your DSM session on to whatever answers in its place, and a start, an
   upgrade or an installation of the package stops a site's program found on the interface's port; since 0.8.6 no site can read the running interface's
   memory. **Host only applications you would trust with a DSM administrator account.**
 - **DSM's Auto Block never blocks someone guessing passwords through the package**: DSM sees every sign-in come from
@@ -58,7 +58,7 @@ The package is beta software. These are the known gaps that affect its use, with
 
 - **The interface needs WebSockets.** It talks to the package over a WebSocket, through DSM's own web server, and has
   no fallback: a proxy, firewall or network that blocks WebSockets between your browser and the NAS keeps it from
-  working. Since version 0.8.7.
+  working. Since version 0.9.0.
 - **Error messages can be technical**, and in English whatever the interface's language, when an operation fails in a
   way the interface does not expect.
 
